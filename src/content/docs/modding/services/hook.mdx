@@ -1,0 +1,12 @@
+---
+title: "HookService"
+---
+
+import ServiceBox from '@components/ServiceBox.astro'
+import ModSDKLink from '@components/ModSDKLink.astro'
+import { repoLink } from '@helpers/repoLink'
+
+<ServiceBox id="hook"/>
+
+Installs hooks on game functions and resolves symbols by name. You'll rarely call it directly; use the typed helpers in
+<ModSDKLink path="mods/svc/hook.hpp" /> described in [Hooking Game Functions](/modding/hooking/).

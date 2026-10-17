@@ -1,0 +1,49 @@
+---
+title: "TextureService"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ServiceBox from '@components/ServiceBox.astro'
+
+<ServiceBox id="texture" luaSupported="true"/>
+
+Registers texture replacements at runtime: the dynamic counterpart to the static `textures/` directory (see
+[Asset Overlays](/modding/overlay/)). Two forms: raw texel data with an explicit key, or an encoded `.dds`/`.png` from
+your bundle whose filename encodes the key.
+
+<Tabs>
+    <TabItem label="C++">
+        ```cpp
+        IMPORT_SERVICE(TextureService, svc_texture);
+
+        // Encoded file; filename follows the replacement naming convention.
+        TextureReplacementHandle handle = 0;
+        svc_texture->register_file(mod_ctx, "res/tex1_32x32_$_6.png", &handle);
+
+        // Raw data: match by texel-data pointer or by content hash (TEXTURE_KEY_SOURCE).
+        TextureKey key = TEXTURE_KEY_INIT;
+        key.kind = TEXTURE_KEY_POINTER;
+        key.pointer = someTexObj.data;
+        TextureData data = TEXTURE_DATA_INIT;
+        data.data = pixels; data.size = pixelsSize;
+        data.width = 32; data.height = 32; data.gx_format = GX_TF_RGBA8_PC;
+        svc_texture->register_data(mod_ctx, &key, &data, nullptr);
+
+        svc_texture->unregister(mod_ctx, handle);
+        ```
+    </TabItem>
+    <TabItem label="Luau">
+        ```lua
+        local texture = require("dusklight.texture")
+        local replacement = texture.register_file("res/tex1_32x32_$_6.png")
+        replacement:unregister()
+        ```
+    </TabItem>
+</Tabs>
+
+Filenames use the same Dolphin-style convention as the user's `texture_replacements` directory:
+`tex1_{w}x{h}_{texhash}[_{tluthash}]_{fmt}.dds|.png`, where hashes may be `$` (wildcard). `_mipN` sidecar files next to
+a registered file are picked up automatically. Files are decoded lazily on first use by the renderer; raw data is copied
+at registration. Registrations follow your mod's lifecycle.
+
+See [Asset Overlays](/modding/overlay/) for priority and conflict handling.

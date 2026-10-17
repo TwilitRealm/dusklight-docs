@@ -1,0 +1,6 @@
+---
+import { repoLink } from "@helpers/repoLink";
+const { path } = Astro.props;
+---
+
+<a href={repoLink("sdk/include/" + path)}><code>{path}</code></a>

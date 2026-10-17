@@ -1,0 +1,52 @@
+---
+import { repoLink } from '@helpers/repoLink';
+
+function toPascalCase(val: string): string {
+    let buf = "";
+    let nextUpper = true;
+    for (let i = 0; i < val.length; i++) {
+        let chr = val.charAt(i);
+        if (chr === "_") {
+            nextUpper = true;
+            continue;
+        } else if (nextUpper) {
+            chr = chr.toUpperCase();
+            nextUpper = false;
+        }
+
+        buf += chr;
+    }
+
+    return buf;
+}
+
+let { id, cppStruct, cppHeader, cppGlobal, luaImport, luaSupported } = Astro.props;
+
+if (id === undefined) {
+    throw new Error("Missing ID");
+}
+
+cppHeader ??= id;
+cppGlobal ??= `svc_${id}`;
+cppStruct ??= toPascalCase(id) + "Service";
+luaImport ??= id;
+---
+
+<table>
+    <tr>
+        <th>Service ID</th>
+        <td><code>dev.twilitrealm.dusklight.{id}</code></td>
+    </tr>
+    <tr>
+        <th>C header</th>
+        <td><code>#include &lt;<a href={repoLink(`sdk/include/mods/svc/${cppHeader}.h`)}>mods/svc/{cppHeader}.h</a>&gt;</code></td>
+    </tr>
+    <tr>
+        <th>C import macro</th>
+        <td><code>IMPORT_SERVICE({cppStruct}, {cppGlobal});</code></td>
+    </tr>
+    <tr>
+        <th>Luau import</th>
+        <td>{!luaSupported ? <em>Not available</em> : <code>local {luaImport} = require("dusklight.{luaImport}")</code> }</td>
+    </tr>
+</table>

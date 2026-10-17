@@ -1,0 +1,35 @@
+---
+title: ResourceService
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ServiceBox from '@components/ServiceBox.astro'
+
+<ServiceBox id="resource" luaSupported="true"/>
+
+Loads files from the `res/` tree of your `.dusk` archive. Paths are relative to `res/` (pass `"config.txt"`, not
+`"res/config.txt"`); absolute paths and `..` are rejected.
+
+
+<Tabs>
+    <TabItem label="C++">
+        ```cpp
+        IMPORT_SERVICE(ResourceService, svc_resource);
+
+        ResourceBuffer buf = RESOURCE_BUFFER_INIT;
+        if (svc_resource->load(mod_ctx, "config.txt", &buf) == MOD_OK) {
+            // buf.data / buf.size
+            svc_resource->free(mod_ctx, &buf);
+        }
+        ```
+    </TabItem>
+    <TabItem label="Luau">
+        ```lua
+        local resource = require("dusklight.resource")
+        local contents = resource.load("config.txt")
+        ```
+    </TabItem>
+</Tabs>
+
+Missing files return `MOD_UNAVAILABLE`. Always `free` what you `load`. The bundle is read-only; use
+`HostService::data_dir` for persistent storage.

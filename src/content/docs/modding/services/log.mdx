@@ -1,0 +1,39 @@
+---
+title: "LogService"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ServiceBox from '@components/ServiceBox.astro'
+
+<ServiceBox id="log" luaSupported="true"/>
+
+<Tabs>
+    <TabItem label="C++">
+        ```cpp
+        IMPORT_SERVICE(LogService, svc_log);
+
+        svc_log->info(mod_ctx, "spawned the thing");
+        svc_log->warn(mod_ctx, "that looks wrong");
+        svc_log->error(mod_ctx, "very bad");
+        svc_log->write(mod_ctx, LOG_LEVEL_DEBUG, "verbose details");
+        ```
+    </TabItem>
+    <TabItem label="Luau">
+        ```lua
+        local log = require("dusklight.log")
+        log.info("spawned the thing")
+        ```
+    </TabItem>
+</Tabs>
+
+
+Messages appear in the console prefixed with your mod ID. Messages are plain UTF-8 strings and are copied before the
+call returns. C++ mods can enable `add_mod(... FEATURES fmt)` and use the formatted logging helpers in
+`mods/svc/log.hpp`:
+
+```cpp
+#include <mods/svc/log.hpp>
+
+mods::log::info("spawned actor {} at ({}, {})", actorName, x, y);
+mods::log::warn("health is down to {:.1f}%", healthPercent);
+```
