@@ -15,6 +15,7 @@ export default defineConfig({
 			logo: {
 				src: "./src/assets/logo-with-mascot-ll.webp"
 			},
+			favicon: '/favicon.ico',
 			sidebar: [
 				{
 					label: 'Modding',
