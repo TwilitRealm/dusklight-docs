@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://dusklight-docs.slugcat.systems',
 	integrations: [
 		starlight({
 			title: 'Dusklight Documentation',
@@ -13,7 +14,8 @@ export default defineConfig({
 				{ icon: 'external', label: 'Website', href: 'https://twilitrealm.dev' },
 			],
 			logo: {
-				src: "./src/assets/logo-with-mascot-ll.webp"
+				src: "./src/assets/logo-with-mascot-ll.webp",
+				replacesTitle: true,
 			},
 			favicon: '/favicon.ico',
 			sidebar: [
