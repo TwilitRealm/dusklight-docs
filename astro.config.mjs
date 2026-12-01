@@ -4,7 +4,8 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://dusklight-docs.slugcat.systems',
+	site: 'https://twilitrealm.github.io',
+	base: '/dusklight-docs',
 	integrations: [
 		starlight({
 			title: 'Dusklight Documentation',
