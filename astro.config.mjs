@@ -1,11 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { satteri } from "@astrojs/markdown-satteri";
+import { linkBasePlugin } from "./src/linkBasePlugin";
 import starlight from '@astrojs/starlight';
+
+const SITE_BASE = "/dusklight-docs"; // MUST NOT a trailing slash!
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://twilitrealm.github.io',
-	base: '/dusklight-docs',
+	base: SITE_BASE,
 	integrations: [
 		starlight({
 			title: 'Dusklight Documentation',
@@ -38,4 +42,9 @@ export default defineConfig({
 			],
 		}),
 	],
+	markdown: {
+		processor: satteri({
+			hastPlugins: [linkBasePlugin(SITE_BASE)]
+		})
+	}
 });
