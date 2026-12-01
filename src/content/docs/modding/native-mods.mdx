@@ -3,6 +3,8 @@ title: "Native Mods"
 ---
 
 import ModSDKLink from '@components/ModSDKLink.astro';
+import { FileTree } from '@astrojs/starlight/components';
+
 
 Mods built with [mod-template](https://github.com/TwilitRealm/mod-template) are native C++ mods. Native mods are very
 powerful and can interact with and [hook](/modding/hooking/) game code directly. All features are available to
@@ -50,15 +52,17 @@ the [mod-template](https://github.com/new?template_name=mod-template&template_ow
 a self-contained CMake project that uses the Dusklight mod SDK. It includes a GitHub Actions CI workflow that builds the
 mod for every supported platform.
 
-```
-my_mod/
-├── CMakeLists.txt
-├── mod.json
-├── src/mod.cpp
-├── res/       (optional bundled resources)
-├── overlay/   (optional game file overrides)
-└── textures/  (optional texture replacements)
-```
+
+<FileTree>
+- my_mod
+  - CMakeLists.txt
+  - mod.json
+  - src
+    - mod.cpp
+  - res/      (optional) bundled resources
+  - overlay/  (optional) game file overrides
+  - textures/ (optional) texture replacements
+</FileTree>
 
 **CMakeLists.txt:**
 

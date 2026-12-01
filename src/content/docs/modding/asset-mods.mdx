@@ -2,13 +2,16 @@
 title: "Asset-only Mods"
 ---
 
-```
-my_mod.dusk
-├── mod.json
-├── res/       (optional bundled resources)
-├── overlay/   (optional game file overrides)
-└── textures/  (optional texture replacements)
-```
+import { FileTree } from '@astrojs/starlight/components';
+
+
+<FileTree>
+- my_mod.dusk
+  - mod.json
+  - res/      (optional) bundled resources
+  - overlay/  (optional) game file overrides
+  - textures/ (optional) texture replacements
+</FileTree>
 
 Place files in `overlay/` to replace the disc version of that file. Examples:
 

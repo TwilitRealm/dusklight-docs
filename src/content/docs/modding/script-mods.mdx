@@ -2,6 +2,8 @@
 title: "Script Mods"
 ---
 
+import { FileTree } from '@astrojs/starlight/components';
+
 For simpler use cases where direct game code access and hooks aren't necessary, Luau mods are also supported.
 Luau mods do not need to be compiled, and are always supported on all platforms. However, they can only use services
 that are provided as Luau modules.
@@ -12,13 +14,15 @@ compatible.
 
 Example mod structure:
 
-```
-my_luau_mod.dusk
-├── mod.json
-└── res/
-    ├── main.luau
-    └── lib/util.luau
-```
+
+<FileTree>
+- my_mod.dusk
+  - mod.json
+  - res/
+    - main.luau
+    - lib
+        - util.luau
+</FileTree>
 
 Set the `runtime` to `dev.twilitrealm.luau@1.0` in `mod.json`:
 
